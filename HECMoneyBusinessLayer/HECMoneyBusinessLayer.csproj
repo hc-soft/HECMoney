@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="sqlite3secure.uwp" Version="1.0.5" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.115.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\Category.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\Enums.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\Record.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\OperationCategory.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\Connection.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Data\Command.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Data\DatabaseCreate" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\DatabaseCreate" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Data\DatabaseCreate" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Data\Parameter.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarpyFiles Remove="Models\Operations.cs" />
+  </ItemGroup>
+
+</Project>

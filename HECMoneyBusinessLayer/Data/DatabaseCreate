@@ -1,0 +1,51 @@
+﻿CREATE TABLE IF NOT EXISTS "Parameter" (
+	Id INTEGER NOT NULL,
+	Name TEXT(50) NOT NULL,
+	Value TEXT(200) NOT NULL
+);
+
+CREATE TABLE AccountType (
+	Id INTEGER,
+	Name TEXT(50) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Account (
+	Id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+	Name TEXT NOT NULL,
+	BankName TEXT(50),
+	AccountTypeId INTEGER NOT NULL
+, InitialBalance NUMERIC DEFAULT 0.0, Balance NUMERIC, ReconciledBalance NUMERIC DEFAULT 0.0, CurrencyUnit TEXT DEFAULT 'EUR');
+
+CREATE TABLE IF NOT EXISTS Category (
+	Id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+	Name TEXT(50) NOT NULL,
+	"Type" INTEGER DEFAULT 0,
+	ParentId INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS Operation (
+	Id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+	AccountId INTEGER NOT NULL,
+	Date INTEGER NOT NULL,
+	Name TEXT(100) NOT NULL,
+	Amount NUMERIC DEFAULT 0 NOT NULL,
+	CategoryId INTEGER,
+	Memo TEXT
+, State INTEGER DEFAULT 0 NOT NULL, TypeOp INTEGER DEFAULT 1 NOT NULL, Num TEXT, RelatedAccountId INTEGER, RelatedOperationId INTEGER, ImportedId TEXT, "Timestamp" INTEGER);
+
+CREATE TABLE IF NOT EXISTS OperationCategory (
+	OperationId INTEGER NOT NULL,
+	AccountId INTEGER NOT NULL,
+	CategoryId INTEGER NOT NULL,
+	Memo TEXT(100),
+	Amount NUMERIC NOT NULL,
+    "Order" INTEGER DEFAULT 0 NOT NULL,
+    ImportedId TEXT);
+
+INSERT INTO "Parameter" (Id,Name,Value) VALUES (1,'File Version','1.0.0');
+
+
+INSERT INTO AccountType (Id,Name) VALUES (1,'Standard Account'),(2,'Saving Account'),(9,'Credit Card');
+
+INSERT INTO Category (Id,Name,"Type",ParentId) VALUES (1,'Salary',2,NULL),(2,'Home',1,NULL),(3,'Food',1,2),(4,'Rent',1,2),(5,'Auto',1,NULL),(6,'Fuel',1,5),(7,'Insurance',1,5);
+
